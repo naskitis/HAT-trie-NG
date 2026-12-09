@@ -1,0 +1,16 @@
+[package]
+name = "blart_ffi"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+blart = "=0.6.0"
+
+[lib]
+crate-type = ["staticlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,6 @@
+{
+  "name": "hat_trie/hat_trie",
+  "description": "HAT-trie NG string -> uint64 dictionary (native library bundled; requires ext-ffi)",
+  "require": { "php": ">=8.1", "ext-ffi": "*" },
+  "autoload": { "files": ["src/HAT_trie.php"] }
+}

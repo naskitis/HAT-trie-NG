@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Project: HAT-trie NG
+  Version: 1.0
+  File:    index.html
+
+  Copyright (C) 2026 Dr. Nikolas Askitis
+
+  This file is part of HAT-trie NG.
+
+  Licensed under the GNU General Public License
+  version 3.0 only (GPL-3.0-only). See LICENSE for details.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<!--
+  HAT-trie NG hello world (browser, React). No build step.
+
+  Copy into your own site, next to this page:  bindings/web/hat_trie.js  and  bindings/web/hat_trie_wasm.js
+  (`make wasm` builds the second one; `make bindings` and `make wasm` link both next to this page).
+  Serve it over http (ES modules do not load from file://):
+
+      cd example-bindings/web && python3 -m http.server 8000     # then open http://localhost:8000
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HAT-trie NG + React</title>
+  <style>body{font:16px system-ui;margin:2rem;max-width:40rem}input{margin-right:.5rem}pre{background:#f4f4f4;padding:1rem}</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+
+  <script type="module">
+    import { HAT_trie } from './hat_trie.js';
+
+    const { useState, useEffect, useRef, createElement: h } = React;
+
+    function App() {
+      const trie = useRef(null);                       // the HAT_trie lives outside React state
+      const [ready, setReady] = useState(false);
+      const [key, setKey] = useState('apple');
+      const [payload, setPayload] = useState('1');
+      const [log, setLog] = useState([]);
+      const say = (msg) => setLog((l) => [msg, ...l]);
+
+      // mount: HAT_trie_init (async, because WebAssembly loads asynchronously); unmount: HAT_trie_destroy
+      useEffect(() => {
+        let cancelled = false;
+        HAT_trie.init({ hash_slots: 2048, bucket_size_lim: 16384 }).then((ds) => {
+          if (cancelled) { ds.destroy(); return; }
+          trie.current = ds; setReady(true); say('init -> ready');
+        });
+        return () => { cancelled = true; if (trie.current) { trie.current.destroy(); trie.current = null; } };
+      }, []);
+
+      // run one trie call and log its result (payloads are BigInt)
+      const run = (name, fn) => () => {
+        try { say(`${name} ${key} -> ${String(fn(trie.current, key, BigInt(payload)))}`); }
+        catch (e) { say(`${name} ${key} -> error: ${e.message}`); }
+      };
+
+      return h('div', null,
+        h('h1', null, 'HAT-trie NG in the browser'),
+        h('p', null, 'key ', h('input', { value: key, onChange: (e) => setKey(e.target.value) }),
+                     'payload ', h('input', { value: payload, size: 6, onChange: (e) => setPayload(e.target.value) })),
+        h('p', null,
+          h('button', { disabled: !ready, onClick: run('insert', (t, k, p) => t.insert(k, p)) }, 'insert'), ' ',
+          h('button', { disabled: !ready, onClick: run('search', (t, k) => t.search(k)) }, 'search'), ' ',
+          h('button', { disabled: !ready, onClick: run('update', (t, k, p) => t.update(k, p)) }, 'update'), ' ',
+          h('button', { disabled: !ready, onClick: run('remove', (t, k) => t.remove(k)) }, 'remove')),
+        h('pre', null, log.join('\n') || '(nothing yet)'));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+//
+// Project: HAT-trie NG
+// Version: 1.0
+// File:    build.zig.zon
+//
+// Copyright (C) 2026 Dr. Nikolas Askitis
+//
+// This file is part of HAT-trie NG.
+//
+// Licensed under the GNU General Public License
+// version 3.0 only (GPL-3.0-only). See LICENSE for details.
+// SPDX-License-Identifier: GPL-3.0-only
+//
+
+.{
+    .name = .hat_trie,
+    .version = "0.1.0",
+    .fingerprint = 0x5bd2fa37a770968e,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

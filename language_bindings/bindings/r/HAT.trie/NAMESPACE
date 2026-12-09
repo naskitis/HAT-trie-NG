@@ -1,0 +1,4 @@
+useDynLib(HAT.trie, .registration = TRUE)
+export(HAT_trie_init, HAT_trie_insert, HAT_trie_update, HAT_trie_remove, HAT_trie_search,
+       HAT_trie_get_stats, HAT_trie_version, HAT_trie_destroy, HAT_trie_payload_to_raw, HAT_trie_raw_to_payload)
+S3method(print, HAT_trie)

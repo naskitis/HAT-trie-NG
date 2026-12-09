@@ -1,0 +1,23 @@
+#
+# Project: HAT-trie NG
+# Version: 1.0
+# File:    Cargo.toml
+#
+# Copyright (C) 2026 Dr. Nikolas Askitis
+#
+# This file is part of HAT-trie NG.
+#
+# Licensed under the GNU General Public License
+# version 3.0 only (GPL-3.0-only). See LICENSE for details.
+# SPDX-License-Identifier: GPL-3.0-only
+#
+
+[package]
+name = "hat_trie"
+version = "0.1.0"
+edition = "2021"
+description = "HAT-trie NG string -> 8-byte payload dictionary (C sources compiled in by build.rs)"
+include = ["src/**", "csrc/**", "build.rs", "Cargo.toml"]
+
+[build-dependencies]
+cc = "1"

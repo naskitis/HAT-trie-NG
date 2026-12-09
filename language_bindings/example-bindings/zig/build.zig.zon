@@ -1,0 +1,25 @@
+//
+// Project: HAT-trie NG
+// Version: 1.0
+// File:    build.zig.zon
+//
+// Copyright (C) 2026 Dr. Nikolas Askitis
+//
+// This file is part of HAT-trie NG.
+//
+// Licensed under the GNU General Public License
+// version 3.0 only (GPL-3.0-only). See LICENSE for details.
+// SPDX-License-Identifier: GPL-3.0-only
+//
+
+.{
+    .name = .example,
+    .version = "0.1.0",
+    .fingerprint = 0x6eec9b9f5cde3b23,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // Copy bindings/zig/ (build.zig, build.zig.zon, src/ with src/c/) into your project, or point at it like this.
+        .hat_trie = .{ .path = "../../bindings/zig" },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src" },
+}

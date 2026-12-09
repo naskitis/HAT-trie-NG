@@ -1,0 +1,11 @@
+{
+  "name": "hat_trie",
+  "version": "0.1.0",
+  "description": "HAT-trie NG string -> uint64 dictionary (native library bundled)",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "koffi_backend.js", "native/"],
+  "optionalDependencies": { "koffi": "^3.3.8" },
+  "engines": { "node": ">=18" }
+}

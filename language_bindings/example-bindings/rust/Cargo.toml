@@ -1,0 +1,23 @@
+#
+# Project: HAT-trie NG
+# Version: 1.0
+# File:    Cargo.toml
+#
+# Copyright (C) 2026 Dr. Nikolas Askitis
+#
+# This file is part of HAT-trie NG.
+#
+# Licensed under the GNU General Public License
+# version 3.0 only (GPL-3.0-only). See LICENSE for details.
+# SPDX-License-Identifier: GPL-3.0-only
+#
+
+[package]
+name = "hat-trie-example"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Copy bindings/rust/ (Cargo.toml, build.rs, src/ and the csrc/ that `make bindings` staged) into your project,
+# or point at it like this. build.rs compiles the C for you (needs a C compiler).
+hat_trie = { path = "../../bindings/rust" }

@@ -1,0 +1,5 @@
+The original datasets were too large to include in the repo, so i included only stub datasets that contain random 17k data. 
+Please replace these stub datasets with your own or use the python generator scripts to create the inode, path, sha, and mongodb datasets.
+The following script will call the python scripts for you, but make sure you have enough disk space, probably aim for at least 100GB.
+./generate_files.sh
+

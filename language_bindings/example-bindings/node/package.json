@@ -1,0 +1,8 @@
+{
+  "name": "hat-trie-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hat_trie": "file:../../bindings/node"
+  }
+}

@@ -1,0 +1,9 @@
+Package: HAT.trie
+Type: Package
+Title: HAT-trie NG String Dictionary
+Version: 1.0
+Description: A fast HAT-trie NG dictionary mapping strings to 8-byte payload words, implemented in C and called
+    through the native .Call interface. All operations are vectorised over keys.
+License: file LICENSE
+Encoding: UTF-8
+NeedsCompilation: yes

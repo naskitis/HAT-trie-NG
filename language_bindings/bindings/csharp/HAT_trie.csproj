@@ -1,0 +1,33 @@
+<!--
+  Project: HAT-trie NG
+  Version: 1.0
+  File:    HAT_trie.csproj
+
+  Copyright (C) 2026 Dr. Nikolas Askitis
+
+  This file is part of HAT-trie NG.
+
+  Licensed under the GNU General Public License
+  version 3.0 only (GPL-3.0-only). See LICENSE for details.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>HAT_trie</AssemblyName>
+    <RootNamespace>HatTrie</RootNamespace>
+    <PackageId>HAT_trie</PackageId>
+    <Version>0.1.0</Version>
+    <Description>HAT-trie NG string -> 8-byte payload dictionary (native library bundled)</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <!-- libhat_trie.{so,dylib,dll} staged by `make bindings` into runtimes/<rid>/native/ -->
+    <None Include="runtimes/**" Pack="true" PackagePath="runtimes" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+# downloaded sources and build output: do not commit
+libart/
+ARTSynchronized/
+blart_ffi/target/
+*.o
+libart_bench
+artsync_bench
+blart_bench
+unodb/
+unodb_build/
+unodb_build.log
+unodb_bench
